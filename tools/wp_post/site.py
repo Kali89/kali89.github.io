@@ -48,6 +48,7 @@ def fetch(client: WordPressClient) -> dict[str, str]:
                 "title": raw(item, "title"),
                 # "theme" = untouched theme file, "custom" = edited in WordPress.
                 "source": item.get("source"),
+                **_seo(item),
             }
         )
 
@@ -60,6 +61,11 @@ def fetch(client: WordPressClient) -> dict[str, str]:
     for item in ro.get_all("/wp/v2/navigation", {"context": "edit", "status": "publish"}):
         add("navigation", "navigation", str(item["id"]), item)
 
+    settings = ro.get("/wp/v2/settings") or {}
+    site_settings = {"title": settings.get("title"), "tagline": settings.get("description")}
+    files["settings.json"] = json.dumps(site_settings, indent=2, ensure_ascii=False) + "\n"
+    manifest.append({"file": "settings.json", "kind": "settings"})
+
     css = _custom_css(ro)
     if css is not None:
         files["custom.css"] = _text(css)
@@ -68,6 +74,18 @@ def fetch(client: WordPressClient) -> dict[str, str]:
     manifest.sort(key=lambda m: m["file"])
     files[MANIFEST] = json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
     return files
+
+
+def _seo(item: dict[str, Any]) -> dict[str, str]:
+    """A page's <title> and meta description, when Jetpack SEO sets them."""
+    meta = item.get("meta")
+    if not isinstance(meta, dict):
+        return {}
+    found = {
+        "html_title": meta.get("jetpack_seo_html_title"),
+        "description": meta.get("advanced_seo_description"),
+    }
+    return {k: v for k, v in found.items() if v}
 
 
 def _custom_css(ro: WordPressClient) -> str | None:
