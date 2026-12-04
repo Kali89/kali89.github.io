@@ -15,28 +15,36 @@
     "kind": "page",
     "id": 30,
     "title": "About",
-    "source": null
+    "source": null,
+    "html_title": "About | DogDogFish",
+    "description": "Matt Sharpe writes about data science, psychology, machine learning, parenting, politics and anything else."
   },
   {
     "file": "pages/blog.html",
     "kind": "page",
     "id": 31,
     "title": "Archive",
-    "source": null
+    "source": null,
+    "html_title": "Archive | DogDogFish",
+    "description": "Every post on DogDogFish, newest first."
   },
   {
     "file": "pages/home.html",
     "kind": "page",
     "id": 29,
     "title": "Home | DogDogFish",
-    "source": null
+    "source": null,
+    "html_title": "DogDogFish",
+    "description": "Matt Sharpe writes about data science, psychology, machine learning, parenting, politics and anything else."
   },
   {
     "file": "pages/subscribe.html",
     "kind": "page",
     "id": 32,
     "title": "Subscribe",
-    "source": null
+    "source": null,
+    "html_title": "Subscribe | DogDogFish",
+    "description": "Matt Sharpe writes about data science, psychology, machine learning, parenting, politics and anything else."
   },
   {
     "file": "parts/footer.html",
@@ -51,6 +59,10 @@
     "id": "dogdogfish-com//header",
     "title": "Header",
     "source": "theme"
+  },
+  {
+    "file": "settings.json",
+    "kind": "settings"
   },
   {
     "file": "templates/404.html",

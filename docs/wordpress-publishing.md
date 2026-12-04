@@ -513,7 +513,8 @@ WordPress stores it:
 | `pages/*.html` | The Home, Archive (`/blog/`), About and Subscribe pages |
 | `navigation/28.html` | The header menu: Archive, About |
 | `custom.css` | Additional CSS (Appearance → Editor → Styles → Additional CSS). Almost all of the look that differs from the imported theme lives here, under `ddf-` class names |
-| `manifest.json` | IDs and titles. `source: theme` means an untouched theme file, `custom` means edited in WordPress |
+| `settings.json` | The site title and tagline (Settings → General). The tagline is also the feed's description |
+| `manifest.json` | IDs and titles. `source: theme` means an untouched theme file, `custom` means edited in WordPress. For pages it also records the browser-tab title and search description (Jetpack SEO fields in the page editor's sidebar) |
 
 ```sh
 ./bin/wp-post site status   # does the repo match the live site? exit 1 if not
@@ -533,6 +534,11 @@ What the design is, as of 2026-12-04:
   plain text, underlined links in the text, the Like button, previous/next,
   then a full-width comment form.
 - **Tag and search pages** use the same rows as Home.
+- **Archive** (`/blog/`) lists every post on one line each: short date, then
+  title. No excerpts or tags. A Query Loop cannot group by month, so there are
+  no month headings.
+- **Home** carries a visually hidden `DogDogFish` heading, and its browser-tab
+  title is just `DogDogFish`.
 - **About** has the photo beside the opening paragraphs.
 - **Header** is the site name plus Archive and About, on the same left edge as
   the text. **Footer** is the subscribe form, the copyright line and RSS.

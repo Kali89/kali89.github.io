@@ -44,6 +44,8 @@ class StubClient:
             return [
                 {"_links": {"wp:user-global-styles": [{"href": f"{API}/wp/v2/global-styles/7"}]}}
             ]
+        if path == "/wp/v2/settings":
+            return {"title": "Blog", "description": "A tagline", "admin_email": "x@example.com"}
         if path == "/wp/v2/global-styles/7":
             return {"styles": {"css": self.css}}
         raise AssertionError(path)
@@ -51,7 +53,13 @@ class StubClient:
     def get_all(self, path, params=None):
         if path == "/wp/v2/pages":
             return [
-                {"id": 30, "slug": "about", "title": {"raw": "About"}, "content": {"raw": "Hi"}}
+                {
+                    "id": 30,
+                    "slug": "about",
+                    "title": {"raw": "About"},
+                    "content": {"raw": "Hi"},
+                    "meta": {"jetpack_seo_html_title": "About | Blog", "other": 1},
+                }
             ]
         if path == "/wp/v2/navigation":
             return [{"id": 28, "title": {"raw": "Header"}, "content": {"raw": "<!-- nav -->"}}]
@@ -69,7 +77,13 @@ def test_pull_writes_one_file_per_item(tmp_path):
     assert (base / "custom.css").read_text() == ".a{color:red}\n"
     manifest = json.loads((base / "manifest.json").read_text())
     assert {m["file"]: m.get("source") for m in manifest}["templates/single.html"] == "custom"
-    assert len(result["new"]) == 6 and not result["changed"] and not result["gone"]
+    about = next(m for m in manifest if m["file"] == "pages/about.html")
+    assert about["html_title"] == "About | Blog" and "description" not in about
+    assert json.loads((base / "settings.json").read_text()) == {
+        "title": "Blog",
+        "tagline": "A tagline",
+    }
+    assert len(result["new"]) == 7 and not result["changed"] and not result["gone"]
 
 
 def test_status_reports_drift_and_pull_clears_it(tmp_path):
