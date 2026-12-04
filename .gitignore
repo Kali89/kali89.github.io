@@ -27,6 +27,8 @@ Thumbs.db
 # .wordpress/ is NOT ignored: it holds the committed, non-secret sync manifest.
 .wp-post.env
 .wp-post.env.*
+# One-off pre-change dumps of the live design. The record is .wordpress/site/.
+.wordpress/site-backup-*/
 .venv/
 __pycache__/
 .pytest_cache/

@@ -1,0 +1,104 @@
+[
+  {
+    "file": "custom.css",
+    "kind": "global-styles-css"
+  },
+  {
+    "file": "navigation/28.html",
+    "kind": "navigation",
+    "id": 28,
+    "title": "Header",
+    "source": null
+  },
+  {
+    "file": "pages/about.html",
+    "kind": "page",
+    "id": 30,
+    "title": "About",
+    "source": null
+  },
+  {
+    "file": "pages/blog.html",
+    "kind": "page",
+    "id": 31,
+    "title": "Archive",
+    "source": null
+  },
+  {
+    "file": "pages/home.html",
+    "kind": "page",
+    "id": 29,
+    "title": "Home | DogDogFish",
+    "source": null
+  },
+  {
+    "file": "pages/subscribe.html",
+    "kind": "page",
+    "id": 32,
+    "title": "Subscribe",
+    "source": null
+  },
+  {
+    "file": "parts/footer.html",
+    "kind": "template-part",
+    "id": "dogdogfish-com//footer",
+    "title": "Footer",
+    "source": "custom"
+  },
+  {
+    "file": "parts/header.html",
+    "kind": "template-part",
+    "id": "dogdogfish-com//header",
+    "title": "Header",
+    "source": "theme"
+  },
+  {
+    "file": "templates/404.html",
+    "kind": "template",
+    "id": "dogdogfish-com//404",
+    "title": "Page: 404",
+    "source": "theme"
+  },
+  {
+    "file": "templates/index.html",
+    "kind": "template",
+    "id": "dogdogfish-com//index",
+    "title": "Index",
+    "source": "custom"
+  },
+  {
+    "file": "templates/page.html",
+    "kind": "template",
+    "id": "dogdogfish-com//page",
+    "title": "Pages",
+    "source": "theme"
+  },
+  {
+    "file": "templates/single-post-article-18496c3cc72b.html",
+    "kind": "template",
+    "id": "dogdogfish-com//single-post-article-18496c3cc72b",
+    "title": "Hello, World!",
+    "source": "custom"
+  },
+  {
+    "file": "templates/single-post-article-6321e7a59f66.html",
+    "kind": "template",
+    "id": "dogdogfish-com//single-post-article-6321e7a59f66",
+    "title": "Dynamic Earth",
+    "source": "custom"
+  },
+  {
+    "file": "templates/single-post-article-9549797e5e23.html",
+    "kind": "template",
+    "id": "dogdogfish-com//single-post-article-9549797e5e23",
+    "title": "Dashboards are bad (and you should feel bad)",
+    "source": "custom"
+  },
+  {
+    "file": "templates/single.html",
+    "kind": "template",
+    "id": "dogdogfish-com//single",
+    "title": "Single Posts",
+    "source": "custom"
+  }
+]

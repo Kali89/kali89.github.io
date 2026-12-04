@@ -17,6 +17,7 @@ and never moves anything back.
 - [12. Comments](#12-comments)
 - [13. WordPress.com Likes](#13-wordpresscom-likes)
 - [14. Subscriptions and the Subscribe block](#14-subscriptions-and-the-subscribe-block)
+- [Site design](#site-design)
 - [15. Images and featured images](#15-images-and-featured-images)
 - [16. Conflicts](#16-conflicts)
 - [17. Credential rotation](#17-credential-rotation)
@@ -57,7 +58,7 @@ Commits and pushes never publish anything. CI only runs checks.
 | Owned by Git (Markdown) | Owned by WordPress |
 |---|---|
 | title, body, slug, date, excerpt | comments, Likes, subscribers, stats |
-| tags and categories (when set in front matter) | site settings, theme, Subscribe block |
+| tags and categories (when set in front matter) | site settings, theme and page design (recorded in `.wordpress/site/`), Subscribe block |
 | featured image, comment status (when set) | post status after publication |
 
 Rules the tool enforces:
@@ -151,6 +152,7 @@ Other behaviour:
 | `validate FILE… / --all` | Offline checks: front matter, images, metadata, term limit, duplicate slugs/IDs | No; no network |
 | `status FILE [--diff]` | How the file relates to WordPress, conflicts, next step | No |
 | `list` | Every WordPress post with its local file | No |
+| `site status` / `site pull` | Compare the live design with `.wordpress/site/`, or record it there. See [Site design](#site-design) | No (pull writes local files) |
 | `sync FILE` | New post → **draft**. Existing draft/pending → updated, same status. Scheduled/published/private → **refused** | Yes |
 | `publish FILE` | New or draft → **publish** (or **future** if dated ahead). Summary + typed confirmation. Already live or scheduled → refused | Yes |
 | `update FILE` | Existing post of any status → updated **in place**, status unchanged. Not found → refused | Yes |
@@ -473,17 +475,18 @@ To check:
 
 - Newsletter settings: wp-admin → **Jetpack → Newsletter** (or Settings →
   Newsletter). "Email new posts to subscribers" is on.
-- **Where the forms are (set 2026-11-10):** the same three places as the old
-  Jekyll site:
-  - the homepage hero (page *Home*);
-  - the `/subscribe/` page;
-  - the site-wide **footer** template part, which also puts it under every
-    post.
+- **Where the forms are (set 2026-12-04):** two places.
+  - the site-wide **footer** template part, so it sits at the bottom of every
+    page and under every post;
+  - the `/subscribe/` page, where the footer copy is hidden so the page shows
+    one form, not two.
 
-  Each is a Jetpack **Subscribe** block (`jetpack/subscriptions`). The
+  The homepage hero form and the Subscribe nav link were removed on 2026-12-04.
+  Each form is a Jetpack **Subscribe** block (`jetpack/subscriptions`), styled
+  by the site's custom CSS as an outlined input and button. The
   migration had turned the old Buttondown forms into Jetpack *contact forms*,
   which only sent the site owner a feedback message. Nobody had submitted one.
-- To edit them: Pages → Home / Subscribe, and Appearance → Editor → Patterns →
+- To edit them: Pages → Subscribe, and Appearance → Editor → Patterns →
   Template Parts → Footer. Pages keep revisions. The footer can be reset to the
   theme's version from the Site Editor (that would bring back the dead contact
   form).
@@ -495,6 +498,47 @@ To check:
   2. wordpress.com/subscribers/dogdogfish.com → **Add subscribers** → upload the
      CSV.
   3. Afterwards, disable the Buttondown newsletter so nobody signs up there.
+
+## Site design
+
+The design is owned by WordPress, not by Markdown: it is a block theme edited
+in the Site Editor. The repository keeps a **record** of it in
+`.wordpress/site/`, one file per item, holding the block markup exactly as
+WordPress stores it:
+
+| Path | What |
+|---|---|
+| `templates/*.html` | `single` (and its three `single-post-article-*` copies), `index` (tag, search and other archives), `page`, `404` |
+| `parts/header.html`, `parts/footer.html` | Template parts |
+| `pages/*.html` | The Home, Archive (`/blog/`), About and Subscribe pages |
+| `navigation/28.html` | The header menu: Archive, About |
+| `custom.css` | Additional CSS (Appearance → Editor → Styles → Additional CSS). Almost all of the look that differs from the imported theme lives here, under `ddf-` class names |
+| `manifest.json` | IDs and titles. `source: theme` means an untouched theme file, `custom` means edited in WordPress |
+
+```sh
+./bin/wp-post site status   # does the repo match the live site? exit 1 if not
+./bin/wp-post site pull     # write the live design into .wordpress/site/, then commit it
+```
+
+Both commands only read from WordPress. There is no push: change the design in
+the Site Editor (or over the REST API), look at the live site, then `pull` and
+commit. To undo a change, paste the old file's contents back through the Site
+Editor's code view, or the page editor's for `pages/`.
+
+What the design is, as of 2026-12-04:
+
+- **Home**: one sentence of introduction, then the ten latest posts as rows:
+  title left, date right, excerpt beneath. No hero, no photo, no form.
+- **Posts**: black title that is not a link, date as `5 November 2026`, tags as
+  plain text, underlined links in the text, the Like button, previous/next,
+  then a full-width comment form.
+- **Tag and search pages** use the same rows as Home.
+- **About** has the photo beside the opening paragraphs.
+- **Header** is the site name plus Archive and About, on the same left edge as
+  the text. **Footer** is the subscribe form, the copyright line and RSS.
+
+The Jekyll layouts and Sass in this repository mirror that for local previews.
+They are an approximation and deploy nowhere.
 
 ## 15. Images and featured images
 

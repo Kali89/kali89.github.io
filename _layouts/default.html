@@ -31,23 +31,20 @@
     <nav class="nav-container">
       <a href="{{ '/' | relative_url }}" class="site-title">{{ site.title }}</a>
       <ul class="nav-links">
-        <li><a href="{{ '/' | relative_url }}">Home</a></li>
-        <li><a href="{{ '/blog/' | relative_url }}">Blog</a></li>
+        <li><a href="{{ '/blog/' | relative_url }}">Archive</a></li>
         <li><a href="{{ '/about/' | relative_url }}">About</a></li>
-        <li><a href="/subscribe/">Subscribe</a></li>
       </ul>
     </nav>
   </header>
 
-  <main class="main-content{% if page.body_class == 'home' %} main-content--wide{% endif %}">
+  <main class="main-content">
     {{ content }}
   </main>
 
 <footer class="site-footer">
   <div class="footer-content">
-    <p>&copy; {{ site.time | date: '%Y' }} {{ site.author }}. Built with Jekyll.</p>
-    <p><a href="{{ "/feed.xml" | relative_url }}">RSS</a></p>
-    {% include subscribe-form.html context="footer" %}
+    {% unless page.url == '/subscribe/' %}{% include subscribe-form.html context="footer" %}{% endunless %}
+    <p class="footer-meta">&copy; {{ site.time | date: '%Y' }} Matt Sharpe · <a href="{{ "/feed.xml" | relative_url }}">RSS</a></p>
   </div>
 </footer>
 
