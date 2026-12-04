@@ -34,6 +34,8 @@ git add -A && git commit -m "My post"            # include .wordpress/
 | `./bin/wp-post sync FILE` | Create/update a **draft**. Never touches live posts |
 | `./bin/wp-post publish FILE [--yes]` | First publication, with confirmation |
 | `./bin/wp-post update FILE` | Update an existing post in place, keeping its status |
+| `./bin/wp-post site pull` | Record the live design (templates, pages, menu, CSS) in `.wordpress/site/`. Read-only on WordPress |
+| `./bin/wp-post site status` | Report where `.wordpress/site/` differs from the live site. Read-only |
 
 `sync`, `publish` and `update` take `--dry-run` (no writes) and `--force`
 (deliberately override a detected conflict).
@@ -80,6 +82,7 @@ The date and slug come from the filename when front matter doesn't set them.
 _posts/, _drafts/      Markdown posts (canonical)
 assets/images/         Images; uploaded to the media library on sync
 .wordpress/            Committed sync manifest: post baselines, media IDs. No secrets
+.wordpress/site/       Snapshot of the live design: templates, pages, menu, custom CSS
 bin/wp-post            The publisher CLI (code in tools/wp_post/, tests in tests/)
 tools/image_metadata.py  GPS/EXIF check, used by the pre-commit hook and by wp-post
 docs/                  Publishing guide and migration note
@@ -107,4 +110,7 @@ bundle install
 bundle exec jekyll serve --drafts    # http://localhost:4000
 ```
 
-Production rendering is WordPress's theme, so this is an approximation.
+Production rendering is WordPress's theme, so this is an approximation. The
+layouts and Sass mirror the live design as of 2026-12-04 (see
+[Site design](docs/wordpress-publishing.md#site-design)); the record of what is
+actually live is `.wordpress/site/`.

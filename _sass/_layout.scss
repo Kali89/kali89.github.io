@@ -5,7 +5,8 @@
 }
 
 .nav-container {
-  max-width: $max-width-wide;
+  // Same column as the text, so the site name lines up with it.
+  max-width: calc(#{$max-width} - #{$spacing * 2});
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
@@ -18,8 +19,6 @@
   font-family: $font-heading;
   font-size: 1.1rem;
   font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: $color-text;
   
   &:hover {
@@ -56,26 +55,33 @@
   min-height: calc(100vh - 200px);
 }
 
-.main-content--wide {
-  max-width: $max-width-wide;
-}
-
-// Footer
+// Footer: subscribe form on the left, copyright and RSS on the right
 .site-footer {
   padding: $spacing-lg $spacing;
   border-top: 1px solid $color-border;
-  text-align: center;
   color: $color-text-light;
   font-size: 0.85rem;
 }
 
 .footer-content {
-  max-width: $max-width;
+  max-width: calc(#{$max-width} - #{$spacing * 2});
   margin: 0 auto;
-  
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 1.5rem;
+
   p {
     margin: 0;
     font-family: $font-heading;
     letter-spacing: 0.02em;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
   }
 }

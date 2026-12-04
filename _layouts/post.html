@@ -6,14 +6,10 @@ layout: default
     <h1 class="post-title">{{ page.title | smartify }}</h1>
     <p class="post-meta">
       <time datetime="{{ page.date | date_to_xmlschema }}">
-        {{ page.date | date: "%d %B %Y" }}
+        {{ page.date | date: "%-d %B %Y" }}
       </time>
       {% if page.tags.size > 0 %}
-        <span class="post-tags">
-          {% for tag in page.tags %}
-            <span class="tag">{{ tag }}</span>
-          {% endfor %}
-        </span>
+        <span class="post-tags">{{ page.tags | join: ", " }}</span>
       {% endif %}
     </p>
   </header>

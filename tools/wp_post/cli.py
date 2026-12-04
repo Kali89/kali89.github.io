@@ -13,7 +13,7 @@ from collections.abc import Callable, Mapping
 from pathlib import Path
 from typing import Any
 
-from wp_post import __version__
+from wp_post import __version__, site
 from wp_post.client import WordPressClient
 from wp_post.config import KeychainLookup, keychain_lookup, load_config, require_credentials
 from wp_post.doctor import Doctor, setup
@@ -85,6 +85,16 @@ def build_parser() -> argparse.ArgumentParser:
     v.add_argument("--all", action="store_true", help="check every file in _posts/ and _drafts/")
 
     sub.add_parser("list", help="list WordPress posts and their local files (read-only)")
+
+    st = sub.add_parser(
+        "site", help="record the site design (templates, pages, CSS) in .wordpress/site/"
+    )
+    st.add_argument(
+        "action",
+        choices=["pull", "status"],
+        help="pull: write the live design to .wordpress/site/. status: report differences. "
+        "Both only read from WordPress",
+    )
     return p
 
 
@@ -265,6 +275,26 @@ class App:
                 c.say(f"  {f}")
         return 0
 
+    def cmd_site(self, args) -> int:
+        client = self.publisher().client
+        c = self.console
+        if args.action == "pull":
+            result = site.pull(client, self.repo_root)
+            verbs = {"changed": "updated", "new": "added", "gone": "removed"}
+        else:
+            result = site.diff(client, self.repo_root)
+            verbs = {"changed": "differs", "new": "not in repo", "gone": "no longer live"}
+        for key, verb in verbs.items():
+            for rel in result[key]:
+                c.say(f"{verb:<14} {site.SITE_DIR / rel}")
+        if not any(result.values()):
+            c.say(f"{site.SITE_DIR}/ matches the live site.")
+            return 0
+        if args.action == "status":
+            c.say("\nRun ./bin/wp-post site pull to record the live design.")
+            return 1
+        return 0
+
 
 def main(argv: list[str] | None = None, app: App | None = None) -> int:
     parser = build_parser()
@@ -281,6 +311,7 @@ def main(argv: list[str] | None = None, app: App | None = None) -> int:
         "update": app.cmd_write,
         "validate": app.cmd_validate,
         "list": app.cmd_list,
+        "site": app.cmd_site,
     }[args.command]
     c = app.console
     try:
